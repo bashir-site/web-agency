@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Штаб запуска — веб-агентство «Сборка»</title>
+  <meta name="description" content="Внутренний штаб запуска веб-агентства: роли команды, цели первой недели, база компаний, звонки, каналы поиска клиентов, скрипт разговора и возражения.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-playbook">
+  <a class="skip-link" href="#pbMain">Перейти к содержанию</a>
+
+  <header class="playbook-top">
+    <div class="container playbook-top-inner">
+      <div class="playbook-top-left">
+        <a class="brand" href="index.html" aria-label="Сборка — на главную">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-text">сборка<span class="brand-dot">.</span></span>
+        </a>
+        <span class="playbook-badge">Штаб запуска</span>
+      </div>
+      <a class="back-link" href="index.html">← На сайт агентства</a>
+    </div>
+  </header>
+
+  <main id="pbMain" class="pb-main">
+    <div class="container">
+      <!-- HERO + GOALS -->
+      <section class="pb-hero" aria-labelledby="pbTitle">
+        <div>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Первая неделя · веб-агентство</p>
+          <h1 id="pbTitle">Штаб запуска: роли, база компаний и звонки</h1>
+          <p class="section-lead">Одно место, где команда фиксирует компании, ответственных, звонки, статусы переговоров и следующие шаги. Всё сохраняется в вашем браузере — можно работать сразу.</p>
+        </div>
+        <aside class="pb-note">
+          <strong>Как пользоваться</strong>
+          Распределите роли, добавьте первые компании в базу и отмечайте каждый звонок. Цели недели пересчитываются автоматически по вашим данным. Ничего не уходит на сервер: это локальная версия штаба.
+        </aside>
+      </section>
+
+      <section class="goals-grid" aria-label="Цели первой недели">
+        <article class="goal-card">
+          <div class="goal-head">
+            <span class="goal-label">Найти компаний</span>
+            <span class="goal-current"><span data-goal-current="companies">0</span> <span>/ 50</span></span>
+          </div>
+          <div class="goal-progress" role="progressbar" aria-label="Найдено компаний" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" data-goal-bar="companies"><span></span></div>
+          <p class="goal-hint">У каждой компании в базе: ниша, контакт, канал выхода и следующий шаг.</p>
+        </article>
+        <article class="goal-card">
+          <div class="goal-head">
+            <span class="goal-label">Сделать звонков</span>
+            <span class="goal-current"><span data-goal-current="calls">0</span> <span>/ 100</span></span>
+          </div>
+          <div class="goal-progress" role="progressbar" aria-label="Сделано звонков" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-goal-bar="calls"><span></span></div>
+          <p class="goal-hint">Сумма поля «Звонков» по всем компаниям в базе.</p>
+        </article>
+        <article class="goal-card">
+          <div class="goal-head">
+            <span class="goal-label">Отправить предложений</span>
+            <span class="goal-current"><span data-goal-current="offers">0</span> <span>/ 20</span></span>
+          </div>
+          <div class="goal-progress" role="progressbar" aria-label="Отправлено предложений" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" data-goal-bar="offers"><span></span></div>
+          <p class="goal-hint">Статусы «КП отправлено», «Переговоры» и «Клиент». Клиентов сейчас: <strong data-clients>0</strong>.</p>
+        </article>
+      </section>
+
+      <!-- ROLES -->
+      <section class="pb-section" id="roles" aria-labelledby="rolesTitle">
+        <div class="pb-section-head">
+          <div>
+            <p class="eyebrow">Команда</p>
+            <h2 id="rolesTitle">Роли и зоны ответственности</h2>
+            <p>У каждого — конкретная зона и понятный результат. Впишите ответственного, чтобы к концу встречи у команды не осталось «ничьих» задач.</p>
+          </div>
+        </div>
+
+        <div class="pb-roles-grid">
+          <article class="pb-role-card">
+            <span class="pb-role-num">01</span>
+            <h3>Поиск компаний</h3>
+            <ul>
+              <li>Собирает компании по выбранным нишам</li>
+              <li>Находит контакты руководителей и ЛПР</li>
+              <li>Отмечает канал выхода и заметную боль</li>
+            </ul>
+            <div class="role-owner-wrap">
+              <label for="roleOwnerSearch">Ответственный</label>
+              <input class="input role-owner" id="roleOwnerSearch" data-role="search" placeholder="Имя…" autocomplete="off">
+            </div>
+          </article>
+
+          <article class="pb-role-card">
+            <span class="pb-role-num">02</span>
+            <h3>Звонки и первый контакт</h3>
+            <ul>
+              <li>Звонит по базе и пишет в мессенджеры</li>
+              <li>Уточняет задачу и кто принимает решение</li>
+              <li>Договаривается о коротком созвоне или аудите</li>
+            </ul>
+            <div class="role-owner-wrap">
+              <label for="roleOwnerCalls">Ответственный</label>
+              <input class="input role-owner" id="roleOwnerCalls" data-role="calls" placeholder="Имя…" autocomplete="off">
+            </div>
+          </article>
+
+          <article class="pb-role-card">
+            <span class="pb-role-num">03</span>
+            <h3>Переговоры</h3>
+            <ul>
+              <li>Ведёт диалог с владельцем или директором</li>
+              <li>Выявляет боль и показывает ценность решения</li>
+              <li>Согласует следующий шаг и сроки</li>
+            </ul>
+            <div class="role-owner-wrap">
+              <label for="roleOwnerNego">Ответственный</label>
+              <input class="input role-owner" id="roleOwnerNego" data-role="negotiations" placeholder="Имя…" autocomplete="off">
+            </div>
+          </article>
+
+          <article class="pb-role-card">
+            <span class="pb-role-num">04</span>
+            <h3>Оценка проекта</h3>
+            <ul>
+              <li>Проводит аудит сайта или процесса</li>
+              <li>Предлагает структуру решения и считает смету</li>
+              <li>Готовит коммерческое предложение</li>
+            </ul>
+            <div class="role-owner-wrap">
+              <label for="roleOwnerEstimate">Ответственный</label>
+              <input class="input role-owner" id="roleOwnerEstimate" data-role="estimate" placeholder="Имя…" autocomplete="off">
+            </div>
+          </article>
+
+          <article class="pb-role-card">
+            <span class="pb-role-num">05</span>
+            <h3>Разработка и запуск</h3>
+            <ul>
+              <li>Оценивает техническую реализуемость</li>
+              <li>Собирает сайт, бота или автоматизацию</li>
+              <li>Тестирует, запускает и передаёт доступы</li>
+            </ul>
+            <div class="role-owner-wrap">
+              <label for="roleOwnerBuild">Ответственный</label>
+              <input class="input role-owner" id="roleOwnerBuild" data-role="build" placeholder="Имя…" autocomplete="off">
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRACKER -->
+      <section class="pb-section" id="tracker" aria-labelledby="trackerTitle">
+        <div class="pb-section-head">
+          <div>
+            <p class="eyebrow">Воронка</p>
+            <h2 id="trackerTitle">База компаний и следующие шаги</h2>
+            <p>Фиксируйте контакты, результаты переговоров и следующее действие по каждому клиенту. Статус и количество звонков можно менять прямо в таблице.</p>
+          </div>
+        </div>
+
+        <div class="panel tracker-panel">
+          <div class="tracker-toolbar">
+            <input type="search" id="leadSearch" class="input search-input" placeholder="Поиск: компания, ниша, контакт, следующий шаг…" aria-label="Поиск по базе компаний">
+            <select id="leadStatusFilter" class="input input--select status-filter" aria-label="Фильтр по статусу">
+              <option value="">Все статусы</option>
+              <option value="Новый">Новый</option>
+              <option value="Звонок">Звонок</option>
+              <option value="Диалог">Диалог</option>
+              <option value="КП отправлено">КП отправлено</option>
+              <option value="Переговоры">Переговоры</option>
+              <option value="Клиент">Клиент</option>
+              <option value="Отказ">Отказ</option>
+            </select>
+            <button type="button" class="btn btn--primary btn--sm" id="addLeadToggle" aria-expanded="false" aria-controls="leadForm">+ Добавить компанию</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="exportLeads">Экспорт CSV</button>
+            <button type="button" class="btn btn--ghost btn--sm btn--danger" id="clearLeads">Очистить базу</button>
+          </div>
+
+          <p class="seed-note" id="seedNote" hidden>Сейчас в базе загружены демо-примеры, чтобы было видно, как работает штаб. Нажмите «Очистить базу», чтобы вести реальные компании.</p>
+
+          <form id="leadForm" class="pb-form" novalidate hidden>
+            <input type="hidden" id="leadEditId" value="">
+            <label class="field">
+              <span>Компания <em>*</em></span>
+              <input type="text" id="leadCompany" placeholder="Название компании" required autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Ниша / направление</span>
+              <input type="text" id="leadNiche" placeholder="Стоматология, онлайн-школа…" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Контактное лицо и роль</span>
+              <input type="text" id="leadPerson" placeholder="Ирина, владелец" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Телефон / Telegram / e-mail <em>*</em></span>
+              <input type="text" id="leadContact" placeholder="+7… / @username / mail@" required autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Канал выхода</span>
+              <select id="leadChannel">
+                <option>Холодный звонок</option>
+                <option>E-mail</option>
+                <option>Соцсети</option>
+                <option>Telegram</option>
+                <option>Avito</option>
+                <option>Карты и каталоги</option>
+                <option>Биржи</option>
+                <option>Личные знакомства</option>
+                <option>Другое</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Статус</span>
+              <select id="leadStatus">
+                <option>Новый</option>
+                <option>Звонок</option>
+                <option>Диалог</option>
+                <option>КП отправлено</option>
+                <option>Переговоры</option>
+                <option>Клиент</option>
+                <option>Отказ</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Звонков</span>
+              <input type="number" id="leadCalls" min="0" step="1" value="0" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Дата следующего шага</span>
+              <input type="date" id="leadNextDate">
+            </label>
+            <label class="field field--wide">
+              <span>Следующий шаг <em>*</em></span>
+              <input type="text" id="leadNextStep" placeholder="Например: уточнить, кто отвечает за сайт, и договориться о созвоне" required autocomplete="off">
+            </label>
+            <label class="field field--full">
+              <span>Заметка</span>
+              <textarea id="leadNote" rows="2" placeholder="Что уже известно, возражения, договорённости"></textarea>
+            </label>
+            <div class="pb-form-actions">
+              <button type="button" class="btn btn--ghost btn--sm" id="cancelLeadBtn">Отмена</button>
+              <button type="submit" class="btn btn--primary btn--sm" id="saveLeadBtn">Сохранить компанию</button>
+            </div>
+          </form>
+
+          <div class="table-wrap" id="leadTableWrap">
+            <table class="lead-table">
+              <thead>
+                <tr>
+                  <th>Компания / ниша</th>
+                  <th>Контакт</th>
+                  <th>Канал</th>
+                  <th>Статус</th>
+                  <th>Звонки</th>
+                  <th>Следующий шаг</th>
+                  <th><span class="sr-only">Действия</span></th>
+                </tr>
+              </thead>
+              <tbody id="leadsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="leadsEmpty" hidden>
+            В базе пока нет компаний. Нажмите «+ Добавить компанию» и заполните первую запись — или начните с демо-примеров.
+          </div>
+        </div>
+      </section>
+
+      <!-- CHANNELS -->
+      <section class="pb-section" id="channels" aria-labelledby="channelsTitle">
+        <div class="pb-section-head">
+          <div>
+            <p class="eyebrow">Где искать клиентов</p>
+            <h2 id="channelsTitle">Каналы поиска заказчиков</h2>
+            <p>Не ограничивайтесь одним способом: холодные контакты дают объём, тёплые рекомендации — скорость, а биржи и соцсети — первые быстрые диалоги.</p>
+          </div>
+        </div>
+
+        <div class="channels-grid">
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">📞</span>
+            <h3>Холодные звонки</h3>
+            <p>Самый быстрый способ проверить предложение. Звоним по базе из карт и каталогов: цель — не продать в трубку, а договориться о коротком созвоне или аудите.</p>
+          </article>
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">✉️</span>
+            <h3>E-mail</h3>
+            <p>Письма с конкретной пользой: наблюдение по сайту, 2–3 идеи улучшения. Персонализируем под компанию, не отправляем один шаблон всем подряд.</p>
+          </article>
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">👥</span>
+            <h3>Соцсети</h3>
+            <p>VK, профильные сообщества, YouTube-каналы компаний и локальные паблики: ищем бизнес без сайта или с неудобной записью/каталогом.</p>
+          </article>
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">✈️</span>
+            <h3>Telegram</h3>
+            <p>Профильные и городские чаты, комментарии под постами, личные сообщения владельцам. Коротко предлагаем бесплатный разбор задачи.</p>
+          </article>
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">🏷️</span>
+            <h3>Avito</h3>
+            <p>Компании с простыми объявлениями и без нормального сайта. Пишем в чат с конкретным предложением по их нише и замечанию из объявления.</p>
+          </article>
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">📍</span>
+            <h3>Карты и каталоги</h3>
+            <p>2ГИС, Яндекс Карты: выгружаем компании по нише и району, смотрим сайт и рейтинг — получаем готовый список для звонков.</p>
+          </article>
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">🧩</span>
+            <h3>Биржи и фриланс-площадки</h3>
+            <p>Kwork, FL.ru, Хабр Карьера и профильные чаты вакансий: откликаемся на понятную задачу с коротким планом и адекватной оценкой.</p>
+          </article>
+          <article class="channel-card">
+            <span class="channel-icon" aria-hidden="true">🤝</span>
+            <h3>Личные знакомства</h3>
+            <p>Бывшие коллеги, друзья, сообщества и выпускники курсов. Просим не «купить», а порекомендовать нас компаниям, которым нужна автоматизация.</p>
+          </article>
+        </div>
+
+        <p class="rule-callout"><strong>Ключевое правило:</strong> выходите на человека, который принимает решение — владельца, руководителя, коммерческого или технического директора. На первом контакте не продавайте: узнайте задачу и договоритесь о следующем шаге с конкретной датой.</p>
+      </section>
+
+      <!-- SCRIPT -->
+      <section class="pb-section" id="script" aria-labelledby="scriptTitle">
+        <div class="pb-section-head">
+          <div>
+            <p class="eyebrow">Разговор с клиентом</p>
+            <h2 id="scriptTitle">Скрипт первого звонка</h2>
+            <p>Не заучивайте дословно — держите структуру. Цель первого разговора: заинтересовать, выяснить задачу и договориться о следующем шаге.</p>
+          </div>
+        </div>
+
+        <div class="script-layout">
+          <div class="panel script-panel">
+            <div class="script-head">
+              <h3>Каркас разговора · 60–90 секунд</h3>
+              <button type="button" class="btn btn--ghost btn--sm copy-btn" id="copyScriptBtn">Скопировать</button>
+            </div>
+            <div id="callScript">
+              <div class="script-step">
+                <span class="step-label">0. Подготовка</span>
+                <p>Перед звонком откройте сайт или карточку компании и найдите одну зацепку: <em>нет онлайн-записи, медленная загрузка, заявки только в мессенджере, неудобный каталог.</em> С неё начнётся разговор.</p>
+              </div>
+              <div class="script-step">
+                <span class="step-label">1. Представление</span>
+                <p>«Здравствуйте! Меня зовут <em>[имя]</em>, я из веб-агентства „Сборка“. Мы помогаем <em>[ниша]</em> запускать сайты, Telegram-ботов и автоматизацию. Удобно 1–2 минуты?»</p>
+              </div>
+              <div class="script-step">
+                <span class="step-label">2. Крючок</span>
+                <p>«Заметил, что у вас <em>[наблюдение]</em>. Как сейчас принимаете заявки или записи — вручную в переписке? Сталкиваетесь с тем, что часть обращений теряется?»</p>
+              </div>
+              <div class="script-step">
+                <span class="step-label">3. Квалификация</span>
+                <p>«Кто у вас отвечает за сайт и маркетинг? А кто принимает решение, если нужно что-то доработать?»</p>
+              </div>
+              <div class="script-step">
+                <span class="step-label">4. Мини-презентация</span>
+                <p>«Мы можем <em>[решение: онлайн-запись + напоминания, быстрый лендинг, бот для заявок]</em>. Обычно это занимает от нескольких дней. Похоже на то, что вам было бы полезно?»</p>
+              </div>
+              <div class="script-step">
+                <span class="step-label">5. Следующий шаг</span>
+                <p>«Давайте я бесплатно посмотрю сайт и пришлю 2–3 идеи, что можно улучшить. Когда удобнее созвониться на 15 минут: завтра в 11 или в четверг в 15?»</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel script-tips">
+            <h3>Что важно помнить</h3>
+            <ul>
+              <li>Цель звонка — не продажа, а следующий шаг: аудит, созвон, КП с датой.</li>
+              <li>Говорите коротко: 60–90 секунд, затем задавайте вопрос и слушайте.</li>
+              <li>Сразу выясняйте ЛПР: «Кто принимает решение по сайту и бюджету?»</li>
+              <li>Не спорьте с возражением — сначала согласитесь с заботой клиента.</li>
+              <li>Сразу после звонка занесите статус, следующий шаг и дату в базу выше.</li>
+              <li>Звоните в рабочее время; если не взяли трубку — вернитесь в базу через 1–2 дня.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- OBJECTIONS -->
+      <section class="pb-section" id="objections" aria-labelledby="objectionsTitle">
+        <div class="pb-section-head">
+          <div>
+            <p class="eyebrow">Работа с возражениями</p>
+            <h2 id="objectionsTitle">Частые возражения клиентов и ответы</h2>
+            <p>Возражение — это не отказ, а вопрос или сомнение. Сохраняйте спокойствие, соглашайтесь с заботой клиента и предлагайте маленький следующий шаг.</p>
+          </div>
+        </div>
+
+        <div class="objections-grid">
+          <article class="objection-card">
+            <h3 class="objection-q"><span>Возражение</span>«Дорого»</h3>
+            <p class="objection-a"><strong>Ответ:</strong> «Понимаю. Давайте разобьём на этапы: сначала сделаем то, что быстрее даст результат — например, онлайн-запись или приём заявок. Смету фиксируем заранее: вы платите только за согласованный объём и видите результат на демо».</p>
+          </article>
+          <article class="objection-card">
+            <h3 class="objection-q"><span>Возражение</span>«У нас уже есть сайт»</h3>
+            <p class="objection-a"><strong>Ответ:</strong> «Отлично, ломать ничего не будем. Проведём аудит и покажем, что даст быстрый эффект: скорость, мобильная версия, формы и заявки. Иногда 2–3 точечные правки полезнее, чем новый сайт».</p>
+          </article>
+          <article class="objection-card">
+            <h3 class="objection-q"><span>Возражение</span>«У нас свой разработчик»</h3>
+            <p class="objection-a"><strong>Ответ:</strong> «Хорошо. Тогда мы можем усилить команду на конкретном участке: автоматизация, интеграции, срочные задачи или вторая пара рук. Не трогаем архитектуру без необходимости и работаем аккуратно».</p>
+          </article>
+          <article class="objection-card">
+            <h3 class="objection-q"><span>Возражение</span>«Нет времени»</h3>
+            <p class="objection-a"><strong>Ответ:</strong> «Понимаю, тогда не буду занимать разговором. Пришлю коротко 2 идеи по вашей нише в мессенджер — посмотрите, когда будет минута. Какой канал удобнее: Telegram или e-mail?»</p>
+          </article>
+          <article class="objection-card">
+            <h3 class="objection-q"><span>Возражение</span>«Почему именно вы?»</h3>
+            <p class="objection-a"><strong>Ответ:</strong> «Мы небольшая команда без посредников: вы говорите напрямую с теми, кто оценивает задачу и делает. Демо каждые 1–2 дня, понятная смета, а код и доступы после запуска передаём вам».</p>
+          </article>
+          <article class="objection-card">
+            <h3 class="objection-q"><span>Возражение</span>«Не сейчас»</h3>
+            <p class="objection-a"><strong>Ответ:</strong> «Понял! Когда лучше вернуться — через месяц или после сезона? Зафиксирую задачу в базе и напишу одно короткое сообщение в выбранный вами день, без спама».</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container pb-footer">
+    <span>© <span data-year>2026</span> Веб-агентство «Сборка» · Штаб запуска</span>
+    <span>Данные хранятся локально в браузере · <a href="index.html" style="color: var(--lime);">На сайт агентства</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/playbook.js"></script>
+</body>
+</html>
